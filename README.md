@@ -45,7 +45,7 @@ You can also add your TRP3 Roleplay Name/Race/Class to various UI components, su
 
 
 ## Compatibility
-* **Midnight** - 12.1.5
+* **Midnight** - 12.1.7
 * **MoP Classic** - 5.5.4
 * **TBC Classic** - 2.5.6
 * **Forever** - 1.60.1

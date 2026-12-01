@@ -12,15 +12,23 @@ https://github.com/Total-RP/Total-RP-3
 
 local _, L = ...;
 
-TRP3RPNameInQuests = CreateFrame("Frame")
-TRP3RPNameInQuests:RegisterEvent("ITEM_TEXT_READY")
-TRP3RPNameInQuests:RegisterEvent("UNIT_NAME_UPDATE")
-TRP3RPNameInQuests:RegisterEvent("ADDON_LOADED")
-TRP3RPNameInQuests:RegisterEvent("PLAYER_ENTERING_WORLD")
-TRP3RPNameInQuests:RegisterEvent("PLAYER_LOGOUT")
-TRP3RPNameInQuests:RegisterEvent("GOSSIP_SHOW")
-TRP3RPNameInQuests:RegisterEvent("CHAT_MSG_TEXT_EMOTE")
-TRP3RPNameInQuests:RegisterEvent("MAIL_INBOX_UPDATE")
+local eventRegisterArray = {
+	"ITEM_TEXT_READY",
+	"UNIT_NAME_UPDATE",
+	"ADDON_LOADED",
+	"PLAYER_ENTERING_WORLD",
+	"PLAYER_LOGOUT",
+	"GOSSIP_SHOW",
+	"CHAT_MSG_TEXT_EMOTE",
+	"MAIL_INBOX_UPDATE",
+	"KNOWN_TITLES_UPDATE"
+}
+
+for _, thisEvent in pairs(eventRegisterArray) do
+	if (C_EventUtils.IsEventValid(thisEvent)) then
+		TRP3RPNameInQuests:RegisterEvent(thisEvent)
+	end
+end
 
 function TRP3RPNameInQuests:IsRetail()
 	return(WOW_PROJECT_ID == WOW_PROJECT_MAINLINE)
@@ -38,10 +46,6 @@ function TRP3RPNameInQuests:IsClassicAny()
 	return(not self:IsModern())
 end
 
-
-if (TRP3RPNameInQuests:IsModern()) then
-	TRP3RPNameInQuests:RegisterEvent("KNOWN_TITLES_UPDATE");
-end
 
 function TRP3RPNameInQuests:GetPlayerOOCName()
 
