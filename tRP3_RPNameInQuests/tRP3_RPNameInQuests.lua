@@ -12,6 +12,8 @@ https://github.com/Total-RP/Total-RP-3
 
 local _, L = ...;
 
+TRP3RPNameInQuests = CreateFrame("Frame")
+
 local eventRegisterArray = {
 	"ITEM_TEXT_READY",
 	"UNIT_NAME_UPDATE",
