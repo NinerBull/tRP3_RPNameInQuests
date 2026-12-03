@@ -50,7 +50,7 @@ end
 
 
 function TRP3RPNameInQuests:GetPlayerOOCName()
-
+	
 	if (self:GetPlayerOOCFirstName() and self:GetPlayerOOCLastName() and (RegionalUniqueNamesEnabled and RegionalUniqueNamesEnabled())) then
 		return (string.join(" ", self:GetPlayerOOCFirstName(), self:GetPlayerOOCLastName()))
 	else
@@ -60,11 +60,21 @@ function TRP3RPNameInQuests:GetPlayerOOCName()
 end
 
 function TRP3RPNameInQuests:GetPlayerOOCFirstName()
+	
+	if (TRP3RPNameInQuests.Overrides.firstName) then
+		return(TRP3RPNameInQuests.Overrides.firstName)
+	end
+
 	local thisFirstName, thisLastName = UnitNameUnmodified("player")
 	return (thisFirstName)
 end
 
 function TRP3RPNameInQuests:GetPlayerOOCLastName()
+	
+	if (TRP3RPNameInQuests.Overrides.lastName) then
+		return(TRP3RPNameInQuests.Overrides.lastName)
+	end
+
 	local thisFirstName, thisLastName
 	if (RegionalUniqueNamesEnabled and RegionalUniqueNamesEnabled()) then
 		thisFirstName, thisLastName = UnitNameUnmodified("player")
@@ -148,9 +158,25 @@ function TRP3RPNameInQuests:Init()
 		TRP3RPNameInQuests_CharVars.UnitSurnameOwn = tonumber(GetCVar("UnitSurnameOwn"))	
 	end
 	
+	if (type(TRP3RPNameInQuests_CharVars.NamePunctuation) ~= "boolean") then
+		TRP3RPNameInQuests_CharVars.NamePunctuation = ((UnitNameUnmodified("player") == "The" 
+														or UnitNameUnmodified("player") == "An" 
+														or UnitNameUnmodified("player") == "It") 
+													or false)	
+	end
+	
 	
 	-- Player's Class Colour
 	TRP3RPNameInQuests.ClassColorString = CreateColor(GetClassColor(TRP3_API.globals.player_character.class)) or NORMAL_FONT_COLOR
+	
+	
+	--Overrides for testing - Set these manually via /run
+	TRP3RPNameInQuests.Overrides = {
+		firstName = nil,
+		lastName = nil,
+		class = nil,
+		race = nil
+	};
 
 
 	--TRP3 Variables
@@ -170,6 +196,7 @@ function TRP3RPNameInQuests:Init()
 	TRP3RPNameInQuests.Config.TEXTMODTEXTITEMS = "trp3_rpnameinquests_textmod_textitems";
 	TRP3RPNameInQuests.Config.TEXTMODMAILBOX = "trp3_rpnameinquests_textmod_mailbox";
 	TRP3RPNameInQuests.Config.RACECLASSPUNCTUATION = "trp3_rpnameinquests_textmod_raceclasspunctuation";
+	TRP3RPNameInQuests.Config.NAMEPUNCTUATION = "trp3_rpnameinquests_textmod_namepunctuation";
 
 	TRP3RPNameInQuests.Config.UNITSURNAMEOWN = "trp3_rpnameinquests_unitsurnameown";
 	TRP3RPNameInQuests.Config.UNITFRAMERPNAME = "trp3_rpnameinquests_unitframerpname";
@@ -210,6 +237,10 @@ function TRP3RPNameInQuests:Init()
 	--CustomRaceNameText
 	TRP3_API.configuration.registerConfigKey(TRP3RPNameInQuests.Config.CUSTOMRACENAMETEXT, TRP3RPNameInQuests_CharVars.CustomRaceNameText);
 	TRP3_API.configuration.setValue(TRP3RPNameInQuests.Config.CUSTOMRACENAMETEXT, TRP3RPNameInQuests_CharVars.CustomRaceNameText);
+	
+	--NamePunctuation
+	TRP3_API.configuration.registerConfigKey(TRP3RPNameInQuests.Config.NAMEPUNCTUATION, TRP3RPNameInQuests_CharVars.NamePunctuation);
+	TRP3_API.configuration.setValue(TRP3RPNameInQuests.Config.NAMEPUNCTUATION, TRP3RPNameInQuests_CharVars.NamePunctuation);
 
 
 
@@ -229,7 +260,7 @@ function TRP3RPNameInQuests:Init()
 	
 	--RaceClassPunctuationAdjacent
 	TRP3_API.configuration.registerConfigKey(TRP3RPNameInQuests.Config.RACECLASSPUNCTUATION, true);
-
+	
 
 	--UnitSurnameOwn
 	TRP3_API.configuration.registerConfigKey(TRP3RPNameInQuests.Config.UNITSURNAMEOWN, false);
@@ -408,7 +439,7 @@ function TRP3RPNameInQuests:Init()
 			thisTRP3CharNameFull = TRP3_API.configuration.getValue(TRP3RPNameInQuests.Config.WHICHRPNAMETEXT)
 		end
 		
-		-- Trim extra space on the left and right of the string
+		-- Trim extra space on the left and right of the string (strtrim)
 		thisTRP3CharNameFull = thisTRP3CharNameFull:gsub("%s+", " ")
 		thisTRP3CharNameFull = thisTRP3CharNameFull:gsub("^%s*(.-)%s*$", "%1")
 		--string.join(" ", string1, string2);
@@ -500,18 +531,63 @@ function TRP3RPNameInQuests:Init()
 		
 			if (TRP3_API.configuration.getValue(TRP3RPNameInQuests.Config.ALTRPNAMEREPLACEMENT) == true) then
 				if (textToRename) then
-					textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName()), string.upper(thisTRP3CharName))
-					textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName(), thisTRP3CharName)
+					
+					if (TRP3_API.configuration.getValue(TRP3RPNameInQuests.Config.NAMEPUNCTUATION) == true) then
+					
+						--textToRename = textToRename:gsub(string.upper(", " .. TRP3RPNameInQuests:GetPlayerOOCFirstName()),string.upper(", " .. thisTRP3CharName))
+						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. ","),string.upper(thisTRP3CharName .. ","))
+						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%."),string.upper(thisTRP3CharName .. "."))
+						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%?"),string.upper(thisTRP3CharName .. "?"))
+						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "!"),string.upper(thisTRP3CharName .. "!"))
+					
+						--textToRename = textToRename:gsub(", " .. TRP3RPNameInQuests:GetPlayerOOCFirstName(),", " .. thisTRP3CharName)
+						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "," ,thisTRP3CharName .. ",")
+						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%." ,thisTRP3CharName .. ".")
+						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%?" ,thisTRP3CharName .. "?")
+						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "!" ,thisTRP3CharName .. "!")
+					
+					else
+						
+						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName()), string.upper(thisTRP3CharName))
+						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName(), thisTRP3CharName)
+					
+					end
+				
+					
 				end
 			
 			else
+			
+				if (TRP3_API.configuration.getValue(TRP3RPNameInQuests.Config.NAMEPUNCTUATION) == true) then
 				
-				if (textToRename and not(string.find(textToRename, string.upper(thisTRP3CharName)  .. "%A"))) then
-					textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName()), string.upper(thisTRP3CharName))
+					if (textToRename and not(string.find(textToRename, string.upper(thisTRP3CharName)  .. "%A"))) then
+					
+						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. ","),string.upper(thisTRP3CharName .. ","))
+						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%."),string.upper(thisTRP3CharName .. "."))
+						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%?"),string.upper(thisTRP3CharName .. "?"))
+						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "!"),string.upper(thisTRP3CharName .. "!"))
+					
+					end
+					
+					if (textToRename and not(string.find(textToRename, thisTRP3CharName  .. "%A"))) then
+						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "," ,thisTRP3CharName .. ",")
+						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%." ,thisTRP3CharName .. ".")
+						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%?" ,thisTRP3CharName .. "?")
+						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "!" ,thisTRP3CharName .. "!")
+					end
+				
+				else
+					
+					if (textToRename and not(string.find(textToRename, string.upper(thisTRP3CharName)  .. "%A"))) then
+						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName()), string.upper(thisTRP3CharName))
+					end
+					if (textToRename and not(string.find(textToRename, thisTRP3CharName  .. "%A"))) then
+						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName(), thisTRP3CharName)
+					end
+				
 				end
-				if (textToRename and not(string.find(textToRename, thisTRP3CharName  .. "%A"))) then
-					textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName(), thisTRP3CharName)
-				end
+				
+				
 
 			
 			end
@@ -1783,6 +1859,18 @@ function TRP3RPNameInQuests:Init()
 		},
 		{ --17
 			inherit = "TRP3_ConfigCheck",
+			title = L.MODIFYSETTINGS_NAMEPUNC_TITLE,
+			help = L.MODIFYSETTINGS_NAMEPUNC_HELP,
+			configKey = TRP3RPNameInQuests.Config.NAMEPUNCTUATION,
+			OnHide = function(button)
+				local value = button:GetChecked() and true or false;
+
+				TRP3_API.configuration.setValue(TRP3RPNameInQuests.Config.NAMEPUNCTUATION, value)
+
+			end,
+		},
+		{ --18
+			inherit = "TRP3_ConfigCheck",
 			title = L.MODIFYSETTINGS_RCPUNC_TITLE,
 			help = string.format(L.MODIFYSETTINGS_RCPUNC_HELP, TRP3_API.globals.player_class_loc, TRP3_API.globals.player_class_loc),
 			configKey = TRP3RPNameInQuests.Config.RACECLASSPUNCTUATION,
@@ -1793,15 +1881,15 @@ function TRP3RPNameInQuests:Init()
 
 			end,
 		},
-		{ --18
+		{ --19
 			inherit = "TRP3_ConfigNote",
 			title = " ",
 		},
-		{ --19
+		{ --20
 			inherit = "TRP3_ConfigH1",
 			title = L.EXTRAFUNC_TITLE
 		},
-		{ --20
+		{ --21
 			inherit = "TRP3_ConfigCheck",
 			title = L.EXTRAFUNC_UNITSURNAMEOWN_TITLE,
 			help = L.EXTRAFUNC_UNITSURNAMEOWN_HELP,
@@ -1811,15 +1899,15 @@ function TRP3RPNameInQuests:Init()
 				TRP3_API.configuration.setValue(TRP3RPNameInQuests.Config.UNITSURNAMEOWN, value)					
 			end,
 		},
-		{ --21
+		{ --22
 			inherit = "TRP3_ConfigParagraph",
 			title = L.EXTRAFUNC_HELP1 .. "\n" .. NORMAL_FONT_COLOR:WrapTextInColorCode(L.EXTRAFUNC_HELP2) ..  "\n" .. string.format(L.EXTRAFUNC_HELP3, ORANGE_FONT_COLOR:WrapTextInColorCode(L.MODIFYSETTINGS_ACCOUNT_WIDE)),
 		},
-		{ --22
+		{ --23
 			inherit = "TRP3_ConfigNote",
 			title = LORE_TEXT_BODY_COLOR:WrapTextInColorCode(L.EXTRAFUNC_SHOWINFO_TITLE),
 		},
-		{ --23
+		{ --24
 			inherit = "TRP3_ConfigCheck",
 			title = TextureDot .. " " .. L.EXTRAFUNC_SHOWINFO_UNITFRAME_TITLE,
 			help = L.EXTRAFUNC_SHOWINFO_UNITFRAME_HELP,
@@ -1835,7 +1923,7 @@ function TRP3RPNameInQuests:Init()
 				
 			end,
 		},
-		{ --24
+		{ --25
 			inherit = "TRP3_ConfigCheck",
 			title = TextureDot .. " " ..  L.EXTRAFUNC_SHOWINFO_PAPERDOLL_TITLE,
 			help = L.EXTRAFUNC_SHOWINFO_PAPERDOLL_HELP,
@@ -1853,7 +1941,7 @@ function TRP3RPNameInQuests:Init()
 				
 			end,
 		},
-		{ --25
+		{ --26
 			inherit = "TRP3_ConfigCheck",
 			title = TextureDot .. " " ..  L.EXTRAFUNC_SHOWINFO_PARTYFRAME_TITLE,
 			help = L.EXTRAFUNC_SHOWINFO_PARTYFRAME_HELP,
@@ -1865,7 +1953,7 @@ function TRP3RPNameInQuests:Init()
 				
 			end,
 		},
-		{ --26
+		{ --27
 			inherit = "TRP3_ConfigCheck",
 			title = TextureDot .. " " ..  L.EXTRAFUNC_SHOWINFO_CLASSCOLOR_TITLE,
 			help = L.EXTRAFUNC_SHOWINFO_CLASSCOLOR_HELP,
@@ -1878,7 +1966,7 @@ function TRP3RPNameInQuests:Init()
 				
 			end,
 		},
-		{ --27
+		{ --28
 			inherit = "TRP3_ConfigCheck",
 			title = TextureDot .. " " .. string.format(L.EXTRAFUNC_SHOWINFO_ZONENAME_TITLE, LIGHTGRAY_FONT_COLOR:WrapTextInColorCode(L.EXTRAFUNC_SHOWINFO_ZONENAME_TITLE2)),
 			help = L.EXTRAFUNC_SHOWINFO_ZONENAME_HELP,
@@ -1893,15 +1981,15 @@ function TRP3RPNameInQuests:Init()
 				
 			end,
 		},
-		{ --28
+		{ --29
 			inherit = "TRP3_ConfigNote",
 			title = " ",
 		},
-		{ --29
+		{ --30
 			inherit = "TRP3_ConfigH1",
 			title = L.TROUBLESHOOTING_TITLE,
 		},
-		{ --30
+		{ --31
 			inherit = "TRP3_ConfigDropDown",
 			widgetName = "trp3_rpnameinquests_qtmodmethod",
 			title = L.TROUBLESHOOTING_QTMETHOD_TITLE,
@@ -1918,7 +2006,7 @@ function TRP3RPNameInQuests:Init()
 			end,
 
 		},
-		{ --31
+		{ --32
 			inherit = "TRP3_ConfigCheck",
 			title = L.TROUBLESHOOTING_ALTMETHOD_TITLE,
 			help = L.TROUBLESHOOTING_ALTMETHOD_HELP,
@@ -1930,7 +2018,7 @@ function TRP3RPNameInQuests:Init()
 				
 			end,
 		},
-		{ --32
+		{ --33
 			inherit = "TRP3_ConfigCheck",
 			title = L.TROUBLESHOOTING_NOTINENCOUNTER_TITLE,
 			help = L.TROUBLESHOOTING_NOTINENCOUNTER_HELP,
@@ -1947,12 +2035,12 @@ function TRP3RPNameInQuests:Init()
 	
 	-- Remove Unit Frame Option if needed
 	if (TRP3RPNameInQuests.IgnoreUnitFrameMods == true) then
-		table.remove(TRP3RPNameInQuests.ConfigElements, 23)
+		table.remove(TRP3RPNameInQuests.ConfigElements, 24)
 	end
 
 	-- Remove Unit Surname Option if needed
 	if (not TRP3RPNameInQuests:GetPlayerOOCLastName()) then
-		table.remove(TRP3RPNameInQuests.ConfigElements, 20)
+		table.remove(TRP3RPNameInQuests.ConfigElements, 21)
 	end
 	
 

@@ -60,7 +60,7 @@ local _, L = ...;
 	L.CHARSETTINGS_CUSTOMCLASS_HELP = "The value entered here will only be used if 'Class Name Format' is set as 'Custom'."
 	
 	L.MODIFYSETTINGS_TITLE = "Text to Modify"
-	L.MODIFYSETTINGS_HELP = "Select which text this addon should modify to include your RP Name/Race/Class.\nThese options are %s."
+	L.MODIFYSETTINGS_HELP = "Select which text this addon should modify to include your RP Name/Race/Class.\nThese options are %s unless otherwise stated."
 	L.MODIFYSETTINGS_ACCOUNT_WIDE = "Account Wide"
 	L.MODIFYSETTINGS_RELOADUI = "This change requires you to /reload the UI."
 	
@@ -80,6 +80,9 @@ local _, L = ...;
 	
 	L.MODIFYSETTINGS_RCPUNC_TITLE = "Only modify Race/Class adjacent to punctuation"
 	L.MODIFYSETTINGS_RCPUNC_HELP = "If checked, your RP Race or Class will only be modified in quest text if it is next to a full stop, comma, question mark, or exclamation mark.\n\nFor example, 'How are you, %s?' would be replaced, as the question mark is next to your class name, but 'How could a %s defeat me?' would not."
+	
+	L.MODIFYSETTINGS_NAMEPUNC_TITLE = "Only modify Character Name adjacent to punctuation"
+	L.MODIFYSETTINGS_NAMEPUNC_HELP = "If checked, your character name will only be modified in quest text if it is next to a full stop, comma, question mark, or exclamation mark.\n\nFor example, if your character name is 'The', then 'Thank you for the help, The!' would be replaced, as the exclamation mark is next to your character name, but 'The situation is dire.' would not.\n\nThis option is Character Specific."
 	
 	
 	L.EXTRAFUNC_TITLE = "Extra Functions"
