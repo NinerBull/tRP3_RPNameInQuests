@@ -161,8 +161,18 @@ function TRP3RPNameInQuests:Init()
 	if (type(TRP3RPNameInQuests_CharVars.NamePunctuation) ~= "boolean") then
 		TRP3RPNameInQuests_CharVars.NamePunctuation = ((UnitNameUnmodified("player") == "The" 
 														or UnitNameUnmodified("player") == "An" 
-														or UnitNameUnmodified("player") == "It") 
-													or false)	
+														or UnitNameUnmodified("player") == "It"
+														or UnitNameUnmodified("player") == "Mr"
+														or UnitNameUnmodified("player") == "Mrs"
+														or UnitNameUnmodified("player") == "Miss"
+														or UnitNameUnmodified("player") == "Sir"
+														or UnitNameUnmodified("player") == "Lord"
+														or UnitNameUnmodified("player") == "Lady"
+														or UnitNameUnmodified("player") == "Count"
+														or UnitNameUnmodified("player") == "Countess"
+														or UnitNameUnmodified("player") == "Seer"
+														)
+													or false)
 	end
 	
 	
