@@ -82,6 +82,7 @@ function TRP3RPNameInQuests:GetPlayerOOCLastName()
 	end
 end
 
+
 function TRP3RPNameInQuests:GetUnitNameFlat(thisTarget)
 
 	thisTarget = thisTarget or "player"
@@ -95,7 +96,6 @@ function TRP3RPNameInQuests:GetUnitNameFlat(thisTarget)
 	end
 
 end
-
 
 
 function TRP3RPNameInQuests:Init()
@@ -131,7 +131,7 @@ function TRP3RPNameInQuests:Init()
 	
 	-- Set Default Addon Variables
 	if (type(TRP3RPNameInQuests_CharVars.WhichRPName) ~= "number") then
-		TRP3RPNameInQuests_CharVars.WhichRPName = 5
+		TRP3RPNameInQuests_CharVars.WhichRPName = 6
 	end
 	
 	if (type(TRP3RPNameInQuests_CharVars.WhichRPNameText) ~= "string") then

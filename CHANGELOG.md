@@ -1,3 +1,1 @@
-- A new checkbox has been added to the the options: "Only modify Character Name adjacent to punctuation".
-  - If checked, your character name will only be modified in quest text if it is next to a full stop, comma, question mark, or exclamation mark. For example, if your character name is 'The', then 'Thank you for the help, The!' would be replaced, as the exclamation mark is next to your character name, but 'The situation is dire.
-  - Useful for players that use a common word for their character's first name in WoW: Forever!
+- For new characters, the default name in quest text will be your character's TRP3 First Name.

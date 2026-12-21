@@ -1,3 +1,6 @@
+> [!NOTE]
+> Not a [Total RP 3](https://github.com/Total-RP/Total-RP-3) User? Download the [Standalone version of this addon](https://github.com/NinerBull/RPNameInQuestsStandalone). 
+
 # Total RP 3: RP Name in Quest Text
 An addon for World of Warcraft!
 
@@ -33,9 +36,9 @@ You can access it via one of the following:
 
 From here, you'll have multiple options to select from. Note that these options are OOC Character Specific, and are not tied to your TRP3 Character Profile.
 
-* Select how NPCs should address you when they say your Name. (This is "Title + First Name + Last Name" by default.)
-* Select what Race NPCs call you. (This is "OOC Race Name" by default.)
-* Select what Class NPCs call you. (This is "OOC Class Name" by default.)
+* Select how NPCs should address you when they say your Name. (This is your character's TRP3 First Name by default.)
+* Select what Race NPCs call you. (This is your character's OOC Race Name by default.)
+* Select what Class NPCs call you. (This is your character's OOC Class Name by default.)
 
 If set as "Custom Name/Race/Class", fill in the text boxes underneath to use a Name/Race/Class which is seperate from your TRP3 Profile!
 
@@ -51,7 +54,7 @@ You can also add your TRP3 Roleplay Name/Race/Class to various UI components, su
 * **Forever** - 1.60.1
 * **Classic Era** - 1.15.9
 
-This addon **requires** [Total RP 3](https://github.com/Total-RP/Total-RP-3) as it makes use of the RP Character Profile.
+This addon **requires** [Total RP 3](https://github.com/Total-RP/Total-RP-3) as it makes use of the RP Character Profile. If you're not a TRP3 user, download the [Standalone version of this addon](https://github.com/NinerBull/RPNameInQuestsStandalone).
 
 I have tested this addon successfully with the following:
 * [Kerzo Classic Quest Log](https://www.curseforge.com/wow/addons/kerzo-classic-quest-log)
