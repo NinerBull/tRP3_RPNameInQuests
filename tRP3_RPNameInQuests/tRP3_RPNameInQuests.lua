@@ -82,7 +82,6 @@ function TRP3RPNameInQuests:GetPlayerOOCLastName()
 	end
 end
 
-
 function TRP3RPNameInQuests:GetUnitNameFlat(thisTarget)
 
 	thisTarget = thisTarget or "player"
@@ -96,6 +95,7 @@ function TRP3RPNameInQuests:GetUnitNameFlat(thisTarget)
 	end
 
 end
+
 
 
 function TRP3RPNameInQuests:Init()
@@ -131,7 +131,7 @@ function TRP3RPNameInQuests:Init()
 	
 	-- Set Default Addon Variables
 	if (type(TRP3RPNameInQuests_CharVars.WhichRPName) ~= "number") then
-		TRP3RPNameInQuests_CharVars.WhichRPName = 6
+		TRP3RPNameInQuests_CharVars.WhichRPName = 5
 	end
 	
 	if (type(TRP3RPNameInQuests_CharVars.WhichRPNameText) ~= "string") then
@@ -1130,43 +1130,41 @@ function TRP3RPNameInQuests:Init()
 	-- Quests, Dialog, Gossip Etc.
 	if (TRP3_API.configuration.getValue(TRP3RPNameInQuests.Config.TEXTMODQUESTDIALOG) == true) then
 		
-		-- Retail and MoP
-		if (WOW_PROJECT_ID ~= WOW_PROJECT_CLASSIC) then
-		
-			-- If Kerzo Classic Quest Log is Installed
-			if (C_AddOns.IsAddOnLoaded("Kerzo Classic Quest Log")) then
-				GetQuestLogQuestTextRPNameQuestText = GetQuestLogQuestText
-				GetQuestLogQuestText = function(...) 
-					local questDescription, questObjectives = GetQuestLogQuestTextRPNameQuestText(...)
-					if (KerzosQuestLog and KerzosQuestLog.cfg and KerzosQuestLog.cfg.HabilitarIntegracionTRP3 == true) then
-						-- Do not modify Quest Text if Kerzo's modification is enabled
-						return questDescription, questObjectives
-					else
-						return TRP3RPNameInQuests.API:CompleteRename(questDescription), questObjectives
-					end
-					
+		-- If Kerzo Classic Quest Log is Installed
+		if (C_AddOns.IsAddOnLoaded("Kerzo Classic Quest Log")) then
+			GetQuestLogQuestTextRPNameQuestText = GetQuestLogQuestText
+			GetQuestLogQuestText = function(...) 
+				local questDescription, questObjectives = GetQuestLogQuestTextRPNameQuestText(...)
+				if (KerzosQuestLog and KerzosQuestLog.cfg and KerzosQuestLog.cfg.HabilitarIntegracionTRP3 == true) then
+					-- Do not modify Quest Text if Kerzo's modification is enabled
+					return questDescription, questObjectives
+				else
+					return TRP3RPNameInQuests.API:CompleteRename(questDescription), questObjectives
 				end
+				
 			end
-			
-			-- Regular Quest Window
+		end
+		
+		-- Regular Quest Window
+		if (QuestInfo_Display) then
 			hooksecurefunc("QuestInfo_Display", function()
 				local thisQuestDescription = QuestInfoDescriptionText:GetText()
 				if (thisQuestDescription ~= nil) then
 					QuestInfoDescriptionText:SetText(TRP3RPNameInQuests.API:CompleteRename(thisQuestDescription))
 				end
 			end)
-			
-			
+		end
 		
-		else
-			-- Classic
+		
+		-- Classic
+		if (QuestLog_UpdateQuestDetails) then
 			hooksecurefunc("QuestLog_UpdateQuestDetails", function()
 				local thisQuestDescription = QuestLogQuestDescription:GetText()
 				if (thisQuestDescription ~= nil) then
 					QuestLogQuestDescription:SetText(TRP3RPNameInQuests.API:CompleteRename(thisQuestDescription))
 				end
 			end)
-		 end
+		end
 		
 		
 		if ((TRP3_API.configuration.getValue(TRP3RPNameInQuests.Config.QTMODMETHOD) == 1 and not TRP3RPNameInQuests.API:QuestTextAddonDetected()) or TRP3_API.configuration.getValue(TRP3RPNameInQuests.Config.QTMODMETHOD) == 2) then
