@@ -549,12 +549,16 @@ function TRP3RPNameInQuests:Init()
 						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%."),string.upper(thisTRP3CharName .. "."))
 						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%?"),string.upper(thisTRP3CharName .. "?"))
 						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "!"),string.upper(thisTRP3CharName .. "!"))
+						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. ";"),string.upper(thisTRP3CharName .. ";"))
+						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. ":"),string.upper(thisTRP3CharName .. ":"))
 					
 						--textToRename = textToRename:gsub(", " .. TRP3RPNameInQuests:GetPlayerOOCFirstName(),", " .. thisTRP3CharName)
 						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "," ,thisTRP3CharName .. ",")
 						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%." ,thisTRP3CharName .. ".")
 						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%?" ,thisTRP3CharName .. "?")
 						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "!" ,thisTRP3CharName .. "!")
+						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. ";" ,thisTRP3CharName .. ";")
+						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. ":" ,thisTRP3CharName .. ":")
 					
 					else
 						
@@ -576,6 +580,8 @@ function TRP3RPNameInQuests:Init()
 						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%."),string.upper(thisTRP3CharName .. "."))
 						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%?"),string.upper(thisTRP3CharName .. "?"))
 						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "!"),string.upper(thisTRP3CharName .. "!"))
+						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. ";"),string.upper(thisTRP3CharName .. ";"))
+						textToRename = textToRename:gsub(string.upper(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. ":"),string.upper(thisTRP3CharName .. ":"))
 					
 					end
 					
@@ -584,6 +590,8 @@ function TRP3RPNameInQuests:Init()
 						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%." ,thisTRP3CharName .. ".")
 						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "%?" ,thisTRP3CharName .. "?")
 						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. "!" ,thisTRP3CharName .. "!")
+						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. ";" ,thisTRP3CharName .. ";")
+						textToRename = textToRename:gsub(TRP3RPNameInQuests:GetPlayerOOCFirstName() .. ":" ,thisTRP3CharName .. ":")
 					end
 				
 				else
@@ -697,18 +705,24 @@ function TRP3RPNameInQuests:Init()
 				thisTextToReturn = thisTextToReturn:gsub(TRP3RPNameInQuests.RaceToChange .. "%." ,thisRaceName .. ".")
 				thisTextToReturn = thisTextToReturn:gsub(TRP3RPNameInQuests.RaceToChange .. "%?" ,thisRaceName .. "?")
 				thisTextToReturn = thisTextToReturn:gsub(TRP3RPNameInQuests.RaceToChange .. "!" ,thisRaceName .. "!")
+				thisTextToReturn = thisTextToReturn:gsub(TRP3RPNameInQuests.RaceToChange .. ";" ,thisRaceName .. ";")
+				thisTextToReturn = thisTextToReturn:gsub(TRP3RPNameInQuests.RaceToChange .. ":" ,thisRaceName .. ":")
 				
 				thisTextToReturn = thisTextToReturn:gsub(string.lower(", " .. TRP3RPNameInQuests.RaceToChange),string.lower(", " .. thisRaceName))
 				thisTextToReturn = thisTextToReturn:gsub(string.lower(TRP3RPNameInQuests.RaceToChange .. ","),string.lower(thisRaceName .. ","))
 				thisTextToReturn = thisTextToReturn:gsub(string.lower(TRP3RPNameInQuests.RaceToChange .. "%."),string.lower(thisRaceName .. "."))
 				thisTextToReturn = thisTextToReturn:gsub(string.lower(TRP3RPNameInQuests.RaceToChange .. "%?"),string.lower(thisRaceName .. "?"))
 				thisTextToReturn = thisTextToReturn:gsub(string.lower(TRP3RPNameInQuests.RaceToChange .. "!"),string.lower(thisRaceName .. "!"))
+				thisTextToReturn = thisTextToReturn:gsub(string.lower(TRP3RPNameInQuests.RaceToChange .. ";"),string.lower(thisRaceName .. ";"))
+				thisTextToReturn = thisTextToReturn:gsub(string.lower(TRP3RPNameInQuests.RaceToChange .. ":"),string.lower(thisRaceName .. ":"))
 				
 				thisTextToReturn = thisTextToReturn:gsub(string.upper(", " .. TRP3RPNameInQuests.RaceToChange),string.upper(", " .. thisRaceName))
 				thisTextToReturn = thisTextToReturn:gsub(string.upper(TRP3RPNameInQuests.RaceToChange .. ","),string.upper(thisRaceName .. ","))
 				thisTextToReturn = thisTextToReturn:gsub(string.upper(TRP3RPNameInQuests.RaceToChange .. "%."),string.upper(thisRaceName .. "."))
 				thisTextToReturn = thisTextToReturn:gsub(string.upper(TRP3RPNameInQuests.RaceToChange .. "%?"),string.upper(thisRaceName .. "?"))
 				thisTextToReturn = thisTextToReturn:gsub(string.upper(TRP3RPNameInQuests.RaceToChange .. "!"),string.upper(thisRaceName .. "!"))
+				thisTextToReturn = thisTextToReturn:gsub(string.upper(TRP3RPNameInQuests.RaceToChange .. ";"),string.upper(thisRaceName .. ";"))
+				thisTextToReturn = thisTextToReturn:gsub(string.upper(TRP3RPNameInQuests.RaceToChange .. ":"),string.upper(thisRaceName .. ":"))
 			
 			else
 			
@@ -791,18 +805,24 @@ function TRP3RPNameInQuests:Init()
 				thisTextToReturn = thisTextToReturn:gsub(TRP3RPNameInQuests.ClassToChange .. "%.",thisClassName .. ".")
 				thisTextToReturn = thisTextToReturn:gsub(TRP3RPNameInQuests.ClassToChange .. "%?",thisClassName .. "?")
 				thisTextToReturn = thisTextToReturn:gsub(TRP3RPNameInQuests.ClassToChange .. "!",thisClassName .. "!")
+				thisTextToReturn = thisTextToReturn:gsub(TRP3RPNameInQuests.ClassToChange .. ";",thisClassName .. ";")
+				thisTextToReturn = thisTextToReturn:gsub(TRP3RPNameInQuests.ClassToChange .. ":",thisClassName .. ":")
 			
 				thisTextToReturn = thisTextToReturn:gsub(string.lower(", " .. TRP3RPNameInQuests.ClassToChange),string.lower(", " .. thisClassName))
 				thisTextToReturn = thisTextToReturn:gsub(string.lower(TRP3RPNameInQuests.ClassToChange .. ","),string.lower(thisClassName .. ","))
 				thisTextToReturn = thisTextToReturn:gsub(string.lower(TRP3RPNameInQuests.ClassToChange .. "%."),string.lower(thisClassName .. "."))
 				thisTextToReturn = thisTextToReturn:gsub(string.lower(TRP3RPNameInQuests.ClassToChange .. "%?"),string.lower(thisClassName .. "?"))
 				thisTextToReturn = thisTextToReturn:gsub(string.lower(TRP3RPNameInQuests.ClassToChange .. "!"),string.lower(thisClassName .. "!"))
+				thisTextToReturn = thisTextToReturn:gsub(string.lower(TRP3RPNameInQuests.ClassToChange .. ";"),string.lower(thisClassName .. ";"))
+				thisTextToReturn = thisTextToReturn:gsub(string.lower(TRP3RPNameInQuests.ClassToChange .. ":"),string.lower(thisClassName .. ":"))
 				
 				thisTextToReturn = thisTextToReturn:gsub(string.upper(", " .. TRP3RPNameInQuests.ClassToChange),string.upper(", " .. thisClassName))
 				thisTextToReturn = thisTextToReturn:gsub(string.upper(TRP3RPNameInQuests.ClassToChange .. ","),string.upper(thisClassName .. ","))
 				thisTextToReturn = thisTextToReturn:gsub(string.upper(TRP3RPNameInQuests.ClassToChange .. "%."),string.upper(thisClassName .. "."))
 				thisTextToReturn = thisTextToReturn:gsub(string.upper(TRP3RPNameInQuests.ClassToChange .. "%?"),string.upper(thisClassName .. "?"))
 				thisTextToReturn = thisTextToReturn:gsub(string.upper(TRP3RPNameInQuests.ClassToChange .. "!"),string.upper(thisClassName .. "!"))
+				thisTextToReturn = thisTextToReturn:gsub(string.upper(TRP3RPNameInQuests.ClassToChange .. ";"),string.upper(thisClassName .. ";"))
+				thisTextToReturn = thisTextToReturn:gsub(string.upper(TRP3RPNameInQuests.ClassToChange .. ":"),string.upper(thisClassName .. ":"))
 					
 			else
 			
