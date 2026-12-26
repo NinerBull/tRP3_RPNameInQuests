@@ -51,8 +51,8 @@ end
 
 function TRP3RPNameInQuests:GetPlayerOOCName()
 	
-	if (self:GetPlayerOOCFirstName() and self:GetPlayerOOCLastName() and (RegionalUniqueNamesEnabled and RegionalUniqueNamesEnabled())) then
-		return (string.join(" ", self:GetPlayerOOCFirstName(), self:GetPlayerOOCLastName()))
+	if (RegionalUniqueNamesEnabled and RegionalUniqueNamesEnabled()) then
+		return (string.join((Constants and Constants.CharacterNameSeparatorConsts and Constants.CharacterNameSeparatorConsts.CHARACTERNAME_SURNAME_SEPARATOR) or " ", self:GetPlayerOOCFirstName(), self:GetPlayerOOCLastName()))
 	else
 		return (self:GetPlayerOOCFirstName())
 	end
@@ -65,8 +65,9 @@ function TRP3RPNameInQuests:GetPlayerOOCFirstName()
 		return(TRP3RPNameInQuests.Overrides.firstName)
 	end
 
-	local thisFirstName, thisLastName = UnitNameUnmodified("player")
+	local thisFirstName, _ = UnitNameUnmodified("player")
 	return (thisFirstName)
+	
 end
 
 function TRP3RPNameInQuests:GetPlayerOOCLastName()
@@ -75,23 +76,23 @@ function TRP3RPNameInQuests:GetPlayerOOCLastName()
 		return(TRP3RPNameInQuests.Overrides.lastName)
 	end
 
-	local thisFirstName, thisLastName
+	local _, thisLastName
 	if (RegionalUniqueNamesEnabled and RegionalUniqueNamesEnabled()) then
-		thisFirstName, thisLastName = UnitNameUnmodified("player")
+		_, thisLastName = UnitNameUnmodified("player")
 		return (thisLastName)
 	end
+	
 end
 
 function TRP3RPNameInQuests:GetUnitNameFlat(thisTarget)
 
 	thisTarget = thisTarget or "player"
-
-	local thisFirstName, thisLastName = UnitName(thisTarget)
-
-	if (thisFirstName and thisLastName and (RegionalUniqueNamesEnabled and RegionalUniqueNamesEnabled())) then
-		return (string.join(" ", thisFirstName, thisLastName))
+	
+	if (NameUtil and NameUtil.FormatUnitNameForDisplay) then
+		return NameUtil.FormatUnitNameForDisplay(thisTarget, true)
 	else
-		return (thisFirstName)
+		local thisName, _ = UnitName(thisTarget)
+		return (thisName)
 	end
 
 end
