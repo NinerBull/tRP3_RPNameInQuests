@@ -1,2 +1,3 @@
 - For new characters, the default name in quest text will be your character's TRP3 First Name.
 - Added checking for semi-colons and colons when either of the 'adjacent to punctuation' settings are enabled.
+- The "Only modify Character Name adjacent to punctuation" is now enabled by default for certain First Names, or if the First Name is four characters long or shorter.
